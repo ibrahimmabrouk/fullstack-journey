@@ -1,0 +1,204 @@
+/* ---------------------------------------------------------------------
+   Design tokens.
+   Every color and spacing value the site uses is defined once, here, as
+   a CSS custom property. Components reference var(--accent) instead of
+   a hex code directly — so if you want to re-theme the whole site later,
+   you change it in exactly one place.
+------------------------------------------------------------------------ */
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --ink: #16181d;
+  --muted: #6b7280;
+  --accent: #0d9488;   /* teal — primary accent, used sparingly */
+  --tag: #d97706;      /* amber — secondary accent, only for skill tags */
+  --border: #e5e7eb;
+
+  /* next/font (loaded in layout.tsx) injects --font-inter and
+     --font-jetbrains-mono as CSS variables on <html>. We reference
+     those here instead of the string "Inter", because next/font
+     doesn't register a global font-family by name — it only exposes
+     these variables. */
+  --font-body: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --radius: 10px;
+  --max-width: 760px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+}
+
+/* Visible keyboard focus everywhere — don't rely on the browser default,
+   but don't remove it either. This matters for anyone navigating by
+   keyboard, not just as a nicety. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 4rem 1.5rem 6rem;
+}
+
+section + section {
+  margin-top: 4rem;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0 0 1rem;
+  color: var(--ink);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------------
+   Respect reduced-motion preferences. If a visitor's OS says "don't
+   animate things", we turn transitions off globally instead of ignoring
+   that setting.
+------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Terminal card (the hero's signature element)
+------------------------------------------------------------------------ */
+.terminal {
+  background: var(--ink);
+  color: #e7e7e7;
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  overflow-x: auto;
+}
+
+.terminal__bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 0.9rem;
+}
+
+.terminal__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4b5563;
+}
+
+.terminal__line {
+  white-space: pre;
+}
+
+.terminal__key {
+  color: #7dd3c0; /* muted teal, echoes --accent inside the dark terminal */
+}
+
+.terminal__string {
+  color: #f3c98b; /* muted amber, echoes --tag */
+}
+
+/* ---------------------------------------------------------------------
+   Skill tags
+------------------------------------------------------------------------ */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--tag);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+}
+
+/* ---------------------------------------------------------------------
+   Project cards
+------------------------------------------------------------------------ */
+.project-card {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+}
+
+.project-card + .project-card {
+  margin-top: 1rem;
+}
+
+.project-card__title {
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+}
+
+.project-card__links {
+  margin-top: 0.75rem;
+  display: flex;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+/* ---------------------------------------------------------------------
+   Footer
+------------------------------------------------------------------------ */
+footer {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
