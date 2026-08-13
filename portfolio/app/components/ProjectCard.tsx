@@ -16,11 +16,15 @@ export default function ProjectCard({ project }: { project: Project }) {
         {/* React needs a stable `key` on every item in a list so it can
             tell items apart when the list changes. We use the tag text
             itself since tags are unique within one project's stack. */}
-        {project.stack.map((tech) => (
-          <li key={tech} className="tag">
-            {tech}
-          </li>
-        ))}
+        {project.stack === null ? (
+          <p>No stack information available.</p>
+        ) : (
+          project.stack.map((tech) => (
+            <li key={tech} className="tag">
+              {tech}
+            </li>
+          ))
+        )}
       </ul>
 
       {(project.repoUrl || project.liveUrl) && (

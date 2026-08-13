@@ -35,7 +35,7 @@ export const projects: Project[] = [
     title: "Project #1 - React Calculator",
     description:
       "A simple calculator built with React and TypeScript.",
-    stack: ["HTML5", "CSS3", "JavaScript", "React", "Node.js", "Git", "GitHub", "Next.js", "TypeScript"],
+    stack: null as unknown as string[],
     repoUrl: "https://github.com/ibrahimmabrouk/react-calculator.git",
     liveUrl: "https://ibrahimmabrouk.dev/calculator"
   },
