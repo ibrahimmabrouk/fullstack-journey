@@ -23,16 +23,20 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "project-one",
-    title: "Project One",
+    title: "Project #0 - Developer Portfolio",
     description:
-      "Replace this with your first real project — even a small one. A to-do app or a weather widget is a perfectly good start.",
-    stack: ["Next.js", "TypeScript"],
+      "My first project in a 12-month journey to become a professional Full Stack Developer. A personal portfolio built with Next.js and TypeScript.",
+    stack: ["HTML5", "CSS3", "JavaScript", "React", "Node.js", "Git", "GitHub", "Next.js", "TypeScript"],
+    repoUrl: "https://github.com/ibrahimmabrouk/fullstack-journey.git",
+    liveUrl: "https://ibrahimmabrouk.dev"
   },
   {
     id: "project-two",
-    title: "Project Two",
+    title: "Project #1 - React Calculator",
     description:
-      "A second project slot. As you build things during your 12 months, add an entry here instead of writing a new component.",
-    stack: ["React"],
+      "A simple calculator built with React and TypeScript.",
+    stack: ["HTML5", "CSS3", "JavaScript", "React", "Node.js", "Git", "GitHub", "Next.js", "TypeScript"],
+    repoUrl: "https://github.com/ibrahimmabrouk/react-calculator.git",
+    liveUrl: "https://ibrahimmabrouk.dev/calculator"
   },
 ];

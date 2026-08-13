@@ -1,7 +1,6 @@
 # Dev Portfolio
 
-A minimal Next.js + TypeScript personal portfolio, built as project #0 of a
-12-month path to full stack development.
+A minimal Next.js + TypeScript personal portfolio built by **Ibrahim Mabrouk** as part of a 12-month journey to becoming a professional Full Stack Developer.
 
 ## Run it locally
 
@@ -10,43 +9,49 @@ npm install
 npm run dev
 ```
 
-Then npm open http://localhost:3000.
+Then open http://localhost:3000 in your browser.
+
+## Featured Projects
+
+### 1. Project #0 - Developer Portfolio
+- **Description**: Personal portfolio showcasing projects, skills, and progress in the 12-month full-stack journey.
+- **Stack**: HTML5, CSS3, JavaScript, React, Node.js, Git, GitHub, Next.js, TypeScript
+- **Repo**: [GitHub Repository](https://github.com/ibrahimmabrouk/fullstack-journey.git)
+- **Live Demo**: [ibrahimmabrouk.dev](https://ibrahimmabrouk.dev)
+
+### 2. Project #1 - React Calculator
+- **Description**: A simple calculator application built with React and TypeScript.
+- **Stack**: HTML5, CSS3, JavaScript, React, Node.js, Git, GitHub, Next.js, TypeScript
+- **Repo**: [GitHub Repository](https://github.com/ibrahimmabrouk/react-calculator.git)
+- **Live Demo**: [ibrahimmabrouk.dev/calculator](https://ibrahimmabrouk.dev/calculator)
 
 ## Where things live
 
 ```
 app/
-  layout.tsx        # wraps every page — fonts, <html>, metadata
-  page.tsx           # the "/" route — assembles the sections below
-  globals.css        # design tokens + all styles (plain CSS, no framework)
+  layout.tsx        # wraps every page — fonts, <html>, metadata, header nav
+  page.tsx          # the "/" route — main portfolio landing page
+  about/
+    page.tsx        # the "/about" route — bio, goals, and current learning topics
+  globals.css       # design tokens + all styles (plain CSS, no framework)
   components/
     TerminalCard.tsx # the hero's "code object" visual
-    ProjectCard.tsx  # renders one Project
+    ProjectCard.tsx  # renders individual Project cards
   data/
-    projects.ts      # your project list + the Project TypeScript type
+    projects.ts      # project list + Project TypeScript type definition
 ```
 
-## Why these choices (short version — the code comments have the long version)
+## Architectural Choices
 
-- **Next.js App Router**: file-based routing (a file at `app/page.tsx`
-  becomes the `/` route), Server Components by default (no client-side
-  JS shipped unless a component opts in with `"use client"`), and a
-  built-in `metadata` export for `<title>`/`<meta>` tags.
-- **TypeScript**: catches shape mistakes (a missing `title` on a
-  project, a typo'd prop name) while you write code, not after you've
-  shipped it.
-- **Plain CSS with custom properties, no Tailwind/CSS framework**: at
-  this stage the goal is to see every rule you're applying. Tailwind
-  is a reasonable next step once you're comfortable with what it's
-  abstracting away.
-- **Data separated from components** (`data/projects.ts`): adding a
-  project later means editing one array, not touching JSX.
+- **Next.js App Router**: File-based routing (`app/page.tsx` for `/`, `app/about/page.tsx` for `/about`), Server Components by default, and `metadata` exports for SEO.
+- **TypeScript**: Ensures strict typing and shape enforcement for data structures like `Project`.
+- **Plain CSS with Custom Properties**: Keeps styles simple, clear, and customizable without third-party utility frameworks.
+- **Decoupled Data** (`data/projects.ts`): Keeps UI components separate from project content.
 
-## Next steps once this feels familiar
+## Next steps
 
-1. Swap in your real name, bio, and project links.
-2. Add a second route, e.g. `app/about/page.tsx`, to see routing work
-   for yourself.
-3. Add one interactive component (a theme toggle, a contact form) and
-   notice you need `"use client"` at the top of *that* file only.
-4. Deploy it (Vercel is the path of least resistance for a Next.js app).
+- [x] Add custom project entries with repository and live URLs.
+- [x] Add an `/about` route (`app/about/page.tsx`).
+- [ ] Add interactive elements (e.g. theme toggle, contact form).
+- [ ] Deploy to production (e.g., Vercel).
+
