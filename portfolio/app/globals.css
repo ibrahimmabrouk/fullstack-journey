@@ -10,8 +10,10 @@
   --surface: #ffffff;
   --ink: #16181d;
   --muted: #6b7280;
-  --accent: #0d9488;   /* teal — primary accent, used sparingly */
-  --tag: #d97706;      /* amber — secondary accent, only for skill tags */
+  --accent: #0d9488;
+  /* teal — primary accent, used sparingly */
+  --tag: #d97706;
+  /* amber — secondary accent, only for skill tags */
   --border: #e5e7eb;
 
   /* next/font (loaded in layout.tsx) injects --font-inter and
@@ -73,6 +75,14 @@ nav {
   gap: 1.25rem;
   font-family: var(--font-mono);
   font-size: 0.9rem;
+  align-items: center;
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.25rem;
 }
 
 main {
@@ -81,7 +91,7 @@ main {
   padding: 4rem 1.5rem 6rem;
 }
 
-section + section {
+section+section {
   margin-top: 4rem;
 }
 
@@ -92,8 +102,12 @@ h3 {
   margin: 0 0 0.75rem;
 }
 
+h1 {
+  font-size: clamp(1.65rem, 6vw, 2.25rem);
+}
+
 h2 {
-  font-size: 1.4rem;
+  font-size: clamp(1.2rem, 4vw, 1.4rem);
   letter-spacing: -0.01em;
 }
 
@@ -146,15 +160,18 @@ p {
 }
 
 .terminal__line {
-  white-space: pre;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .terminal__key {
-  color: #7dd3c0; /* muted teal, echoes --accent inside the dark terminal */
+  color: #7dd3c0;
+  /* muted teal, echoes --accent inside the dark terminal */
 }
 
 .terminal__string {
-  color: #f3c98b; /* muted amber, echoes --tag */
+  color: #f3c98b;
+  /* muted amber, echoes --tag */
 }
 
 /* ---------------------------------------------------------------------
@@ -181,15 +198,20 @@ p {
 /* ---------------------------------------------------------------------
    Project cards
 ------------------------------------------------------------------------ */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
 .project-card {
   border: 1px solid var(--border);
   background: var(--surface);
   border-radius: var(--radius);
   padding: 1.25rem 1.4rem;
-}
-
-.project-card + .project-card {
-  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .project-card__title {
@@ -200,9 +222,29 @@ p {
 .project-card__links {
   margin-top: 0.75rem;
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
   font-family: var(--font-mono);
   font-size: 0.85rem;
+  align-items: center;
+}
+
+.project-card__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.25rem 0.5rem;
+  margin: -0.25rem -0.5rem;
+}
+
+/* ---------------------------------------------------------------------
+   Contact links touch targets
+------------------------------------------------------------------------ */
+section[aria-labelledby="contact-heading"] a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.25rem;
 }
 
 /* ---------------------------------------------------------------------
@@ -214,4 +256,43 @@ footer {
   padding: 0 1.5rem 3rem;
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+/* ---------------------------------------------------------------------
+   Mobile Responsive Adjustments
+------------------------------------------------------------------------ */
+@media (max-width: 640px) {
+  header {
+    padding: 1rem 1rem 0;
+  }
+
+  nav {
+    gap: 1rem;
+  }
+
+  main {
+    padding: 2.25rem 1rem 4rem;
+  }
+
+  section+section {
+    margin-top: 2.5rem;
+  }
+
+  .terminal {
+    padding: 1rem 1.15rem;
+    font-size: 0.85rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .project-card {
+    padding: 1rem 1.15rem;
+  }
+
+  footer {
+    padding: 0 1rem 2.5rem;
+  }
 }

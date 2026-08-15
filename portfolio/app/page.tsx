@@ -25,7 +25,7 @@ export default function Home() {
           <p className="muted" style={{ fontFamily: "var(--font-mono)", marginBottom: "0.5rem" }}>
             hello_world.ts
           </p>
-          <h1 id="hero-heading">Your Name</h1>
+          <h1 id="hero-heading">Ibrahim Mabrouk</h1>
           <p className="muted">
             Building my way to a Full Stack Developer role, one project at a
             time. This site is itself project #0.
@@ -45,22 +45,19 @@ export default function Home() {
         <section aria-labelledby="skills-heading">
           <h2 id="skills-heading">Skills</h2>
           <ul className="tag-list">
-            {skills.map((skill) => (
-              <li key={skill} className="tag">
-                {skill}
-              </li>
+            {skills.map((skills) => (
+              <li key={skills} className="tag">{skills}</li>
             ))}
           </ul>
         </section>
 
         <section aria-labelledby="projects-heading">
           <h2 id="projects-heading">Projects</h2>
-          {/* We map over the typed `projects` array from data/projects.ts.
-            Add a new project by adding an object there — nothing here
-            needs to change. */}
-          {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
+          <div className="projects-grid">
+            {projects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
         </section>
 
         <section aria-labelledby="contact-heading">
