@@ -13,10 +13,10 @@ export default function TerminalCard() {
       <div className="terminal__line">
         <span className="terminal__key">const</span> developer = {"{"}
       </div>
-      <div className="terminal__line"> name: <span className="terminal__string">&quot;Your Name&quot;</span>,</div>
-      <div className="terminal__line"> role: <span className="terminal__string">&quot;Full Stack Developer (in progress)&quot;</span>,</div>
-      <div className="terminal__line"> learning: <span className="terminal__key">true</span>,</div>
-      <div className="terminal__line"> startedBuilding: <span className="terminal__string">&quot;2026&quot;</span>,</div>
+      <div className="terminal__line">  name: <span className="terminal__string">&quot;Your Name&quot;</span>,</div>
+      <div className="terminal__line">  role: <span className="terminal__string">&quot;Full Stack Developer (in progress)&quot;</span>,</div>
+      <div className="terminal__line">  learning: <span className="terminal__key">true</span>,</div>
+      <div className="terminal__line">  startedBuilding: <span className="terminal__string">&quot;2026&quot;</span>,</div>
       <div className="terminal__line">{"}"};</div>
     </div>
   );
