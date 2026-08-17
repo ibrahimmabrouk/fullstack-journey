@@ -1,5 +1,6 @@
 import TerminalCard from "./components/TerminalCard";
 import ProjectCard from "./components/ProjectCard";
+import ContactForm from "./components/ContactForm";
 import { projects } from "./data/projects";
 
 // The file being named `page.tsx` and living directly inside `app/` is
@@ -25,7 +26,7 @@ export default function Home() {
           <p className="muted" style={{ fontFamily: "var(--font-mono)", marginBottom: "0.5rem" }}>
             hello_world.ts
           </p>
-          <h1 id="hero-heading">Your Name</h1>
+          <h1 id="hero-heading">Ibrahim Mabrouk</h1>
           <p className="muted">
             Building my way to a Full Stack Developer role, one project at a
             time. This site is itself project #0.
@@ -65,11 +66,10 @@ export default function Home() {
 
         <section aria-labelledby="contact-heading">
           <h2 id="contact-heading">Contact</h2>
-          <p>
-            <a href="mailto:you@example.com">you@example.com</a>
-            {" · "}
-            <a href="https://github.com/yourusername">GitHub</a>
+          <p className="muted" style={{ marginBottom: "1.5rem" }}>
+            Feel free to send a message using the form below:
           </p>
+          <ContactForm />
         </section>
       </main>
 

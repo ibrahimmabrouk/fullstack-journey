@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import Link from "next/link";
+import ThemeToggle from "./components/ThemeToggle";
 import "./globals.css";
 
 // next/font downloads and self-hosts these fonts at build time — no
@@ -41,8 +42,11 @@ export default function RootLayout({
       <body>
         <header>
           <nav>
-            <Link href="/">Home</Link>
-            <Link href="/about">About</Link>
+            <div className="nav__links">
+              <Link href="/">Home</Link>
+              <Link href="/about">About</Link>
+            </div>
+            <ThemeToggle />
           </nav>
         </header>
         {children}
